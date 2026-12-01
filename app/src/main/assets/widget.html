@@ -111,6 +111,14 @@
   .w-card[data-theme="doomsday"] .forecast {
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.78);
   }
+  .w-card[data-theme="transparent"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  .w-card[data-theme="transparent"] .top-row,
+  .w-card[data-theme="transparent"] .forecast {
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.82);
+  }
 
   .bg-layer {
     position: absolute;
@@ -385,7 +393,7 @@ function skyFor(code, day) {
 
 function renderWidget(d) {
   const card = document.getElementById('weatherWidget');
-  const VALID_W = new Set(['ios','wallpaper','mcu','mcu_ironman','mcu_spiderman','mcu_thor','mcu_strange','doom','doomsday']);
+  const VALID_W = new Set(['ios','wallpaper','mcu','mcu_ironman','mcu_spiderman','mcu_thor','mcu_strange','doom','doomsday','transparent']);
   const theme = VALID_W.has(d.theme) ? d.theme : 'ios';
   card.dataset.theme = theme;
   card.dataset.sky = d.temp === undefined ? 'day' : skyFor(d.code, d.day);

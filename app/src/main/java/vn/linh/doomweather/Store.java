@@ -14,7 +14,8 @@ final class Store {
         "mcu_thor",
         "mcu_strange",
         "ios",
-        "wallpaper"
+        "wallpaper",
+        "transparent"
     };
 
     private Store() {

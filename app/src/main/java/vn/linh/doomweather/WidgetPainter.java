@@ -208,6 +208,9 @@ final class WidgetPainter {
                 p.setShader(null);
                 borderColor = 0x60FFFFFF;
                 break;
+            case "transparent":
+                borderColor = 0x00000000;
+                break;
             default: {
                 int[] skyColors;
                 if (code >= 51 || code == 3 || code == 45 || code == 48) {
@@ -225,9 +228,11 @@ final class WidgetPainter {
             }
         }
 
-        // Subtle text shadow for crisp legibility on artwork backgrounds
+        // Subtle text shadow for crisp legibility on artwork & transparent backgrounds
         boolean artTheme = !"ios".equals(theme) && !"wallpaper".equals(theme);
-        if (artTheme) {
+        if ("transparent".equals(theme)) {
+            p.setShadowLayer(4.8f, 0.0f, 1.4f, 0xCC000000);
+        } else if (artTheme) {
             p.setShadowLayer(4.0f, 0.0f, 1.2f, 0xB8000000);
         } else {
             p.setShadowLayer(2.0f, 0.0f, 1.0f, 0x33000000);

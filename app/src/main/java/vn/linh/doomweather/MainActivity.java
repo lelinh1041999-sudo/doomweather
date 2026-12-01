@@ -70,6 +70,8 @@ public class MainActivity extends Activity {
                 return Color.rgb(15, 59, 40);
             case "doomsday":
                 return Color.rgb(12, 34, 42);
+            case "transparent":
+                return Color.rgb(18, 24, 38);
             default:
                 return Color.rgb(27, 100, 186);
         }
