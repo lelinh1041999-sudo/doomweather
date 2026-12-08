@@ -119,6 +119,14 @@
   .w-card[data-theme="transparent"] .forecast {
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.82);
   }
+  .w-card[data-theme="liquid_glass"] {
+    background: linear-gradient(135deg, rgba(255,255,255,0.26), rgba(226,241,255,0.12) 52%, rgba(196,216,255,0.20));
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.68), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .w-card[data-theme="liquid_glass"] .top-row,
+  .w-card[data-theme="liquid_glass"] .forecast {
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.82);
+  }
 
   .bg-layer {
     position: absolute;
@@ -393,7 +401,7 @@ function skyFor(code, day) {
 
 function renderWidget(d) {
   const card = document.getElementById('weatherWidget');
-  const VALID_W = new Set(['ios','wallpaper','mcu','mcu_ironman','mcu_spiderman','mcu_thor','mcu_strange','doom','doomsday','transparent']);
+  const VALID_W = new Set(['ios','wallpaper','mcu','mcu_ironman','mcu_spiderman','mcu_thor','mcu_strange','doom','doomsday','transparent','liquid_glass']);
   const theme = VALID_W.has(d.theme) ? d.theme : 'ios';
   card.dataset.theme = theme;
   card.dataset.sky = d.temp === undefined ? 'day' : skyFor(d.code, d.day);

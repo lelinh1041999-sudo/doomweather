@@ -10,8 +10,8 @@ android {
         applicationId = "vn.linh.doomweather"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.2.8"
+        versionCode = 14
+        versionName = "1.2.11"
     }
 
     buildTypes {

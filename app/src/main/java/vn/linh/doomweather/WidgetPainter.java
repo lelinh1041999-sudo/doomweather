@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -211,6 +212,10 @@ final class WidgetPainter {
             case "transparent":
                 borderColor = 0x00000000;
                 break;
+            case "liquid_glass":
+                drawLiquidGlassBg(canvas, p, card, w, h);
+                borderColor = 0x00000000;
+                break;
             default: {
                 int[] skyColors;
                 if (code >= 51 || code == 3 || code == 45 || code == 48) {
@@ -228,10 +233,12 @@ final class WidgetPainter {
             }
         }
 
-        // Subtle text shadow for crisp legibility on artwork & transparent backgrounds
+        // Subtle text shadow for crisp legibility on artwork, transparent & liquid glass backgrounds
         boolean artTheme = !"ios".equals(theme) && !"wallpaper".equals(theme);
         if ("transparent".equals(theme)) {
             p.setShadowLayer(4.8f, 0.0f, 1.4f, 0xCC000000);
+        } else if ("liquid_glass".equals(theme)) {
+            p.setShadowLayer(2.8f, 0.0f, 1.0f, 0x66000000);
         } else if (artTheme) {
             p.setShadowLayer(4.0f, 0.0f, 1.2f, 0xB8000000);
         } else {
@@ -327,14 +334,53 @@ final class WidgetPainter {
             }
         }
 
-        // Subtle inner card border
+        // Subtle inner card border (or specular Liquid Glass double rim)
         p.clearShadowLayer();
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(1.2f);
-        p.setColor(borderColor);
-        canvas.drawRoundRect(new RectF(0.6f, 0.6f, w - 0.6f, h - 0.6f), 23.4f, 23.4f, p);
+        if ("liquid_glass".equals(theme)) {
+            drawLiquidGlassRim(canvas, p, w, h);
+        } else if (borderColor != 0) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.2f);
+            p.setColor(borderColor);
+            canvas.drawRoundRect(new RectF(0.6f, 0.6f, w - 0.6f, h - 0.6f), 23.4f, 23.4f, p);
+        }
         canvas.restore();
         return bitmap;
+    }
+
+    private static void drawLiquidGlassBg(Canvas canvas, Paint p, RectF card, float w, float h) {
+        p.setStyle(Paint.Style.FILL);
+        p.setShader(new LinearGradient(
+            0.0f, 0.0f, w, h,
+            new int[]{0x38FFFFFF, 0x20FFFFFF, 0x2CFFFFFF},
+            new float[]{0.0f, 0.5f, 1.0f},
+            Shader.TileMode.CLAMP
+        ));
+        canvas.drawRect(card, p);
+        p.setShader(null);
+        p.setColor(0x18101420);
+        canvas.drawRect(card, p);
+    }
+
+    private static void drawLiquidGlassRim(Canvas canvas, Paint p, float w, float h) {
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(3.0f);
+        p.setShader(new LinearGradient(
+            0.0f, 0.0f, w, h,
+            new int[]{0x42FFFFFF, 0x08FFFFFF, 0x08FFFFFF, 0x36FFFFFF},
+            new float[]{0.0f, 0.30f, 0.72f, 1.0f},
+            Shader.TileMode.CLAMP
+        ));
+        canvas.drawRoundRect(new RectF(2.0f, 2.0f, w - 2.0f, h - 2.0f), 22.0f, 22.0f, p);
+        p.setStrokeWidth(1.1f);
+        p.setShader(new LinearGradient(
+            0.0f, 0.0f, w, h,
+            new int[]{0xE8FFFFFF, 0x3AFFFFFF, 0x28FFFFFF, 0xC8FFFFFF},
+            new float[]{0.0f, 0.32f, 0.68f, 1.0f},
+            Shader.TileMode.CLAMP
+        ));
+        canvas.drawRoundRect(new RectF(0.6f, 0.6f, w - 0.6f, h - 0.6f), 23.4f, 23.4f, p);
+        p.setShader(null);
     }
 
     static void text(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, boolean z) {

@@ -15,7 +15,8 @@ final class Store {
         "mcu_strange",
         "ios",
         "wallpaper",
-        "transparent"
+        "transparent",
+        "liquid_glass"
     };
 
     private Store() {
